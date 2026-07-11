@@ -1,58 +1,70 @@
-# Student Performance Predictor
+﻿# Student Performance Predictor
 
-AI model that predicts a student's performance category (Excellent / Good / Average / Poor)
-based on attendance, discipline, study habits, and lifestyle — not exam marks.
+An AI-powered system that predicts a student's academic performance category — **Excellent, Good, Average, or Poor** — based on attendance, discipline, study habits, and lifestyle behavior, rather than exam scores alone.
 
-## Folder Structure
+## Overview
+
+Traditional performance tracking focuses only on marks. This project takes a behavioral approach, analyzing 18 features across three dimensions to identify patterns that predict academic outcomes:
+
+- **Attendance & Discipline** — attendance percentage, late arrivals, leaves, class participation
+- **Study Habits** — daily study hours, self-study time, homework completion, assignment timeliness, revision frequency, library visits, group study
+- **Lifestyle & Behavior** — sleep hours, mobile/social media usage, internet usage for study, stress level, motivation level, extracurricular involvement
+
+## Tech Stack
+
+- **Python** — data processing and modeling
+- **scikit-learn** — Random Forest Classifier
+- **Streamlit** — interactive web application
+- **pandas / numpy** — data handling
+
+## Model Performance
+
+- **Algorithm:** Random Forest Classifier (300 trees)
+- **Test Accuracy:** ~91%
+- **Output:** Predicted category + confidence score + top influencing factors + personalized recommendations
+
+## Project Structure
+
 ```
 student-performance-predictor/
 ├── data/
-│   ├── generate_dataset.py      # generates the synthetic dataset
-│   └── student_performance.csv  # 3000 synthetic student records (already generated)
+│   ├── generate_dataset.py      # generates the synthetic training dataset
+│   └── student_performance.csv  # 3000 student records
 ├── model/
 │   ├── train_model.py           # trains the Random Forest classifier
-│   ├── rf_model.pkl             # trained model (already trained)
+│   ├── rf_model.pkl
 │   ├── label_encoder.pkl
 │   └── features.pkl
 ├── app/
-│   └── app.py                   # Streamlit app (dark navy + gold UI)
+│   └── app.py                   # Streamlit application
 └── requirements.txt
 ```
 
-## Run Locally (Windows)
+## Run Locally
 
-1. Open the project folder in a terminal (Command Prompt or PowerShell)
-2. Create a virtual environment:
-   ```
-   python -m venv venv
-   venv\Scripts\activate
-   ```
-3. Install dependencies:
-   ```
-   pip install -r requirements.txt
-   ```
-4. Run the app:
-   ```
-   streamlit run app/app.py
-   ```
-5. Browser mein automatically khul jayega: `http://localhost:8501`
+```bash
+git clone https://github.com/Mujtabakhan76/student-performance-predictor.git
+cd student-performance-predictor
+python -m venv venv
+venv\Scripts\activate          # On Windows
+pip install -r requirements.txt
+streamlit run app/app.py
+```
 
-> Model already trained hai (`rf_model.pkl` included). Agar dataset regenerate ya model retrain karna ho:
-> ```
-> python data/generate_dataset.py
-> python model/train_model.py
-> ```
+The app will open automatically at `http://localhost:8501`.
 
-## Deploy to Streamlit Community Cloud
+To regenerate the dataset or retrain the model:
+```bash
+python data/generate_dataset.py
+python model/train_model.py
+```
 
-1. GitHub pe naya repo banayein aur ye poora folder push karein
-2. https://share.streamlit.io pe jayein → "New app"
-3. Apna GitHub repo select karein
-4. **Main file path**: `app/app.py`
-5. Deploy pe click karein — 2-3 minute mein live ho jayega
+## Live Demo
 
-## Model Info
-- Algorithm: Random Forest Classifier (300 trees)
-- Test Accuracy: ~90.7%
-- Features: 18 behavioral, academic & lifestyle indicators
-- Output: Category + Confidence % + Key influencing factors + Personalized notes
+*(https://student-performance-predictor-s57p9my3efvczhfrncpmqs.streamlit.app/)*
+
+## Author
+
+**Ghulam Mujtaba Khan**
+Software Engineering Student, University of Engineering and Technology (UET) Mardan
+
